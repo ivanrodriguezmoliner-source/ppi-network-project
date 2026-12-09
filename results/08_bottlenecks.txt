@@ -1,0 +1,96 @@
+Sources: 4 batches of 2000
+Spearman between batches: 0.9748-0.9758
+Top 50 shared by two batches: 43-47
+Spearman degree/betweenness: 0.908
+AUC of betweenness for core-essential genes: 0.750
+AUC of degree for core-essential genes: 0.816
+Reliable estimates: 12279 proteins; in the top 20%: 88.0%; top 100: 100.0%
+Share of total betweenness in top 1%: 42.3%
+Hub threshold degree 50
+
+                     proteins  median_degree  participation  essential  essential_n    leaf
+class                                                                                      
+hub, not bottleneck       778           64.0         0.4976     0.1298          101  0.0013
+hub-bottleneck           2521          104.0         0.6285     0.1289          325  0.3836
+neither                 12418            9.0         0.4740     0.0192          239  0.0068
+non-hub bottleneck        778           33.0         0.5869     0.0167           13  0.3689
+
+hub-bottleneck vs hub, not bottleneck: odds ratio 0.99, p = 9.51e-01
+hub-bottleneck vs neither: odds ratio 7.54, p = 2.37e-111
+hub, not bottleneck vs neither: odds ratio 7.60, p = 1.11e-44
+non-hub bottleneck vs neither: odds ratio 0.87, p = 7.86e-01
+
+Essential fraction at similar degree:
+                               mean  size
+stratum class                            
+0       hub, not bottleneck  0.0955   335
+        hub-bottleneck       0.0400   325
+1       hub, not bottleneck  0.1280   211
+        hub-bottleneck       0.0713   449
+2       hub, not bottleneck  0.1377   138
+        hub-bottleneck       0.0729   521
+3       hub, not bottleneck  0.1944    72
+        hub-bottleneck       0.1429   588
+4       hub, not bottleneck  0.4091    22
+        hub-bottleneck       0.2476   638
+
+             symbol  degree  betweenness  batch_sd  participation  leaf_neighbours  core_essential           class
+entrez_id                                                                                                         
+351             APP    2083     0.086601  0.001161       0.830876               74           False  hub-bottleneck
+1994         ELAVL1    1847     0.064669  0.002711       0.835809               46           False  hub-bottleneck
+4914          NTRK1    1962     0.039646  0.001055       0.824573                6           False  hub-bottleneck
+7514           XPO1    1233     0.022077  0.001227       0.842674                2            True  hub-bottleneck
+2885           GRB2    1064     0.020699  0.001370       0.745133                9           False  hub-bottleneck
+7316            UBC    1058     0.020206  0.001328       0.792284               15           False  hub-bottleneck
+10482          NXF1    1123     0.019966  0.001521       0.843430                7            True  hub-bottleneck
+4343          MOV10    1155     0.018275  0.000373       0.809051                2           False  hub-bottleneck
+8452           CUL3    1195     0.016332  0.001446       0.777664                9           False  hub-bottleneck
+4223          MEOX2     659     0.015048  0.001806       0.696245               24           False  hub-bottleneck
+3320       HSP90AA1     868     0.013996  0.000546       0.791153                7           False  hub-bottleneck
+1956           EGFR     913     0.012979  0.000932       0.781557                2           False  hub-bottleneck
+7157           TP53     960     0.012261  0.000874       0.773045                3           False  hub-bottleneck
+4171           MCM2     899     0.011548  0.000952       0.784025               11           False  hub-bottleneck
+10987         COPS5     794     0.008458  0.000661       0.762358                4           False  hub-bottleneck
+9531           BAG3     484     0.008411  0.001121       0.764932               18           False  hub-bottleneck
+2335            FN1     786     0.008382  0.000384       0.780170                2           False  hub-bottleneck
+2130          EWSR1     643     0.007811  0.000201       0.814727                5           False  hub-bottleneck
+26270         FBXO6     608     0.007442  0.000720       0.780287                4           False  hub-bottleneck
+84708          LNX1     489     0.007347  0.000874       0.652481               10           False  hub-bottleneck
+
+Reliable non-hub bottlenecks with highest betweenness:
+            symbol  degree  betweenness  batch_sd  participation  leaf_neighbours  core_essential               class
+entrez_id                                                                                                            
+64396        GMCL2      47     0.000782  0.000305       0.336804                3           False  non-hub bottleneck
+4103        MAGEA4      39     0.000643  0.000031       0.757396                1           False  non-hub bottleneck
+26040       SETBP1      13     0.000596  0.000263       0.497041                3           False  non-hub bottleneck
+7305        TYROBP      16     0.000594  0.000288       0.414062                5           False  non-hub bottleneck
+64778       FNDC3B      32     0.000556  0.000282       0.457031                1           False  non-hub bottleneck
+54438        GFOD1      41     0.000530  0.000324       0.791196                2           False  non-hub bottleneck
+9957        HS3ST1       8     0.000528  0.000213       0.406250                0           False  non-hub bottleneck
+650           BMP2      22     0.000515  0.000214       0.314050                2           False  non-hub bottleneck
+634        CEACAM1      24     0.000505  0.000277       0.559028                0           False  non-hub bottleneck
+348995       NUP43      44     0.000482  0.000235       0.799587                2           False  non-hub bottleneck
+53826        FXYD6      38     0.000478  0.000200       0.671745                0           False  non-hub bottleneck
+4782          NFIC      39     0.000470  0.000214       0.658777                1           False  non-hub bottleneck
+63940        GPSM3      38     0.000462  0.000216       0.560942                1           False  non-hub bottleneck
+91          ACVR1B      45     0.000460  0.000060       0.739753                0           False  non-hub bottleneck
+9445         ITM2B      32     0.000450  0.000197       0.406250                0           False  non-hub bottleneck
+
+Highest betweenness for their degree (reliable, top 20% betweenness):
+            symbol  degree  betweenness  batch_sd  participation  leaf_neighbours  core_essential               class    excess
+entrez_id                                                                                                                      
+26040       SETBP1      13     0.000596  0.000263       0.497041                3           False  non-hub bottleneck  1.859945
+7305        TYROBP      16     0.000594  0.000288       0.414062                5           False  non-hub bottleneck  1.719846
+652           BMP4      17     0.000439  0.000194       0.394464                1           False  non-hub bottleneck  1.548043
+6863          TAC1      12     0.000221  0.000142       0.750000                0           False  non-hub bottleneck  1.481283
+51738         GHRL      12     0.000219  0.000005       0.597222                0           False  non-hub bottleneck  1.478267
+650           BMP2      22     0.000515  0.000214       0.314050                2           False  non-hub bottleneck  1.445641
+79415        CYBC1      18     0.000365  0.000195       0.450617                1           False  non-hub bottleneck  1.430077
+1238         ACKR2      18     0.000337  0.000199       0.197531                0           False  non-hub bottleneck  1.395381
+634        CEACAM1      24     0.000505  0.000277       0.559028                0           False  non-hub bottleneck  1.379304
+8092          ALX1      18     0.000308  0.000169       0.672840                2           False  non-hub bottleneck  1.355772
+22914        KLRK1      10     0.000122  0.000002       0.180000                1           False  non-hub bottleneck  1.345354
+3745         KCNB1      14     0.000165  0.000075       0.336735                1           False  non-hub bottleneck  1.252033
+64778       FNDC3B      32     0.000556  0.000282       0.457031                1           False  non-hub bottleneck  1.229515
+4852           NPY      16     0.000189  0.000077       0.664062                0           False  non-hub bottleneck  1.222331
+79695      GALNT12      12     0.000116  0.000060       0.375000                0           False  non-hub bottleneck  1.202472

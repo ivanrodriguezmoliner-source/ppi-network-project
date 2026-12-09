@@ -1,0 +1,47 @@
+Cleaning steps
+--------------
+Original network: 21557 nodes, 342353 edges
+1. Human proteins only: 17472 nodes, 318605 edges
+2. Replaced IDs merged: 17384 nodes, 318379 edges
+3. Non-protein genes removed: 16575 nodes, 313728 edges
+4. Self-loops removed: 16575 nodes, 310040 edges
+5. Isolated vertices removed: 16508 nodes, 310040 edges
+
+Non-human nodes: 4085 (18.9%)
+Edges touching a non-human node: 23748 (6.9%)
+Edges between two non-human nodes: 0
+Nodes with degree 1: non-human 61.2%, human 9.6%
+Mean clustering: original 0.1280, clean 0.1371
+Replaced human IDs: 98
+Isolated vertices removed: 67
+Component sizes: [16495, 3, 3, 3, 2, 2]
+Repeated symbols: 0
+Highest degree: APP (2083), NTRK1 (1962), ELAVL1 (1847), XPO1 (1233), CUL3 (1195), MOV10 (1155), NXF1 (1123), GRB2 (1064), UBC (1058), TP53 (960), EGFR (913), MCM2 (899), CDK2 (874), HSP90AA1 (868), COPS5 (794)
+
+Human vertices by gene type:
+protein-coding    16536
+pseudo              430
+ncRNA               235
+withdrawn ID         54
+snoRNA               50
+other                39
+unknown              16
+snRNA                14
+rRNA                  5
+tRNA                  4
+scRNA                 1
+
+Original nodes by species:
+species
+Homo sapiens                      17472
+Mus musculus                       2083
+Saccharomyces cerevisiae S288C      697
+Rattus norvegicus                   626
+Arabidopsis thaliana                169
+Bos taurus                           81
+Xenopus laevis                       67
+Drosophila melanogaster              66
+Human alphaherpesvirus 1             39
+Oryctolagus cuniculus                36
+Caenorhabditis elegans               32
+Gallus gallus                        31

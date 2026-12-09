@@ -1,0 +1,4 @@
+pathways	2026-12-08	https://reactome.org/download/current/NCBI2Reactome.txt
+complexes	2026-12-08	https://ftp.ebi.ac.uk/pub/databases/intact/complex/current/complextab/9606.tsv
+essential	2026-12-08	https://raw.githubusercontent.com/hart-lab/bagel/master/CEGv2.txt
+biogrid	2026-12-08	https://downloads.thebiogrid.org/Download/BioGRID/Latest-Release/BIOGRID-ORGANISM-LATEST.tab3.zip

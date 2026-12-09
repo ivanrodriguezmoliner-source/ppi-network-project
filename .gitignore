@@ -1,0 +1,10 @@
+# Python environment: each person creates their own (see README.md)
+.venv/
+__pycache__/
+
+# Course slides from the professor: not ours to publish
+Theory done in class/
+
+# Temporary LaTeX files
+report/*.aux
+report/*.log

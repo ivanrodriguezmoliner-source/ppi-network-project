@@ -1,0 +1,154 @@
+=== Resolution 1 (best seed 47)
+Modularity 0.3883; over 10 seeds 0.3779-0.3883
+Communities 16 (over seeds [np.int64(12), np.int64(13), np.int64(14), np.int64(14), np.int64(15), np.int64(15), np.int64(15), np.int64(16), np.int64(16), np.int64(18)]); sizes [3429, 3076, 2716, 2642, 2465, 1295, 593, 124, 91, 21, 12, 7, 7, 7, 6, 4]; with >= 10 proteins: 11
+Agreement between seeds (NMI): mean 0.524, min 0.459
+Reactome: 1224 enriched pairs; 11 of 11 communities with >= 10 proteins have at least one (FDR < 0.05)
+Complex: 326 enriched pairs; 10 of 11 communities with >= 10 proteins have at least one (FDR < 0.05)
+Complexes with >= 3 proteins: 1252
+Entirely in one community: 34.3% (random 1.2%, max 3.0%)
+Mean share in the main community: 76.5% (random 43.2%, max 46.9%); p <= 0.0010
+
+=== Resolution 5 (best seed 46)
+Modularity 0.2900; over 10 seeds 0.2842-0.2913
+Communities 153 (over seeds [np.int64(146), np.int64(146), np.int64(146), np.int64(147), np.int64(148), np.int64(149), np.int64(150), np.int64(150), np.int64(151), np.int64(153)]); sizes [538, 515, 512, 503, 502, 407, 365, 329, 269, 253, 241, 241, 238, 231, 229, 228, 225, 211, 203, 201]; with >= 10 proteins: 153
+Agreement between seeds (NMI): mean 0.703, min 0.684
+Reactome: 2347 enriched pairs; 137 of 153 communities with >= 10 proteins have at least one (FDR < 0.05)
+Complex: 434 enriched pairs; 63 of 153 communities with >= 10 proteins have at least one (FDR < 0.05)
+Complexes with >= 3 proteins: 1252
+Entirely in one community: 36.2% (random 0.0%, max 0.3%)
+Mean share in the main community: 75.1% (random 26.3%, max 28.9%); p <= 0.0010
+
+--- Top terms, resolution 1
+C0 n=3429 hubs: APP, GRB2, EGFR, YWHAZ, YWHAG, SRC
+    Reactome: RAF/MAP kinase cascade 104/126 x3.6 FDR 2.9e-43
+    Reactome: G alpha (q) signalling events 110/155 x3.1 FDR 1.0e-34
+    Reactome: G alpha (i) signalling events 136/223 x2.7 FDR 2.6e-32
+    Complex: Dynactin complex 9/11 x5.6 FDR 4.6e-05
+    Complex: Actin-related protein 2/3 complex, ARPC1A-ACTR3B-ARPC5 variant 7/7 x6.8 FDR 4.6e-05
+    Complex: Actin-related protein 2/3 complex, ARPC1B-ACTR3-ARPC5 variant 7/7 x6.8 FDR 4.6e-05
+C1 n=3076 hubs: ELAVL1, NXF1, FBXO6, SHMT2, TMEM17, TCTN3
+    Reactome: Respiratory electron transport 81/86 x5.0 FDR 4.0e-50
+    Reactome: Complex I biogenesis 60/66 x4.8 FDR 1.8e-34
+    Reactome: Complex IV assembly 34/42 x4.3 FDR 4.2e-16
+    Complex: Mitochondrial respiratory chain complex I 44/44 x6.7 FDR 1.1e-34
+    Complex: Mitochondrial respiratory chain complex IV 14/14 x6.7 FDR 2.2e-10
+    Complex: Mitochondrial proton-transporting ATP synthase complex 16/19 x5.6 FDR 2.3e-09
+C2 n=2716 hubs: MEOX2, CYSRT1, LNX1, TRAF2, KRTAP10-3, GOLGA2
+    Reactome: Keratinization 101/125 x6.7 FDR 4.1e-68
+    Reactome: Generic Transcription Pathway 124/280 x3.7 FDR 2.4e-40
+    Reactome: Formation of the cornified envelope 71/115 x5.2 FDR 1.9e-34
+    Complex: Radial spoke complex, flagellar variant 10/13 x9.3 FDR 1.6e-07
+    Complex: Radial spoke complex, ciliiar variant 8/11 x8.8 FDR 1.1e-05
+    Complex: Exocyst, EXOC6B variant 6/8 x9.1 FDR 2.0e-04
+C3 n=2642 hubs: TP53, CDK2, ESR1, BRCA1, CSNK2A1, HDAC1
+    Reactome: HATs acetylate histones 109/141 x4.6 FDR 1.4e-54
+    Reactome: Somatic hypermutation of immunoglobulin genes 101/134 x4.5 FDR 1.1e-48
+    Reactome: Estrogen-dependent gene expression 102/149 x4.1 FDR 9.0e-43
+    Complex: Core mediator complex 25/26 x4.0 FDR 6.1e-13
+    Complex: Nucleosome, variant H3.1-H2A.Z-H2B.1 25/26 x4.0 FDR 6.1e-13
+    Complex: Nucleosome, variant H3.1-H2A.V-H2B.1 24/26 x3.8 FDR 2.3e-11
+C4 n=2465 hubs: NTRK1, UBC, HSP90AA1, VCP, HSPA8, TRAF6
+    Reactome: Antigen processing: Ubiquitination & Proteasome degradation 188/295 x4.0 FDR 1.8e-76
+    Reactome: Neddylation 134/231 x3.6 FDR 1.1e-46
+    Reactome: Proteasome assembly 50/51 x6.2 FDR 1.5e-36
+    Complex: 19S-20S-PA28-alphabeta hybrid proteasome complex 35/35 x6.5 FDR 4.6e-27
+    Complex: 19S-20S-PA28-gamma hybrid proteasome complex 34/34 x6.5 FDR 2.7e-26
+    Complex: 26S proteasome complex 33/33 x6.5 FDR 1.7e-25
+C5 n=1295 hubs: CUL3, MOV10, MCM2, COPS5, FN1, RNF2
+    Reactome: mRNA Splicing - Major Pathway 169/204 x9.9 FDR 4.6e-148
+    Reactome: Major pathway of rRNA processing in the nucleolus and cytosol 156/183 x10.2 FDR 4.3e-140
+    Reactome: L13a-mediated translational silencing of Ceruloplasmin expression 107/112 x11.4 FDR 2.1e-107
+    Complex: 60S cytosolic large ribosomal subunit, striated muscle variant 45/45 x7.2 FDR 8.4e-37
+    Complex: Major Spliceosomal Pre-B complex 44/44 x7.2 FDR 3.9e-36
+    Complex: 60S cytosolic large ribosomal subunit 44/44 x7.2 FDR 3.9e-36
+C6 n=593 hubs: XPO1, MED4, CEP128, OFD1, DYNLL1, PCM1
+    Reactome: Anchoring of the basal body to the plasma membrane 47/97 x15.8 FDR 4.3e-43
+    Reactome: Recruitment of mitotic centrosome proteins and complexes 41/81 x16.5 FDR 2.4e-38
+    Reactome: Recruitment of NuMA to mitotic centrosomes 41/94 x14.3 FDR 5.5e-35
+    Complex: Nuclear pore complex 20/31 x11.9 FDR 1.1e-16
+    Complex: Commander complex 15/16 x17.3 FDR 1.1e-16
+    Complex: Intraflagellar transport complex B 12/16 x13.8 FDR 6.5e-11
+C7 n=124 hubs: MRPL58, FBF1, MRPS27, MRPS22, MRPS23, MRPS5
+    Reactome: Mitochondrial ribosome-associated quality control 81/89 x89.5 FDR 7.1e-167
+    Reactome: Mitochondrial translation initiation 80/87 x90.4 FDR 8.6e-166
+    Reactome: Mitochondrial translation elongation 80/87 x90.4 FDR 8.6e-166
+    Complex: 39S mitochondrial large ribosomal subunit 50/51 x43.0 FDR 1.5e-85
+    Complex: 28S mitochondrial small ribosomal subunit 28/30 x40.9 FDR 7.3e-43
+C8 n=91 hubs: CYP1A1, PDE4D, PDE9A, PDE6D, CYP51A1, UGT1A10
+    Reactome: G alpha (s) signalling events 24/130 x22.5 FDR 2.4e-24
+    Reactome: Adenylate cyclase activating pathway 9/10 x109.8 FDR 1.2e-16
+    Reactome: Adenylate cyclase inhibitory pathway 9/14 x78.5 FDR 1.9e-14
+C9 n=21 hubs: TRAPPC2, TRAPPC2L, TRAPPC3, TRAPPC9, TRAPPC4, TRAPPC12
+    Reactome: RAB GEFs exchange GTP for GDP on RABs 13/87 x94.6 FDR 5.9e-23
+    Reactome: COPII-mediated vesicle transport 9/68 x83.8 FDR 1.6e-14
+    Complex: TRAPP II complex, TRAPPC2 variant 10/10 x259.8 FDR 1.8e-24
+    Complex: TRAPP II complex, TRAPPC2B variant 10/11 x236.2 FDR 1.7e-23
+    Complex: TRAPP III complex, TRAPPC2 variant 9/10 x233.8 FDR 9.8e-21
+C10 n=12 hubs: RPP38, RPP25, RPP30, POP7, RPP14, POP4
+    Reactome: tRNA processing in the nucleus 9/57 x177.7 FDR 4.1e-19
+    Reactome: Major pathway of rRNA processing in the nucleolus and cytosol 6/183 x36.9 FDR 1.2e-07
+    Complex: Ribonuclease MRP complex 10/11 x300.6 FDR 2.3e-25
+    Complex: Nucleolar ribonuclease P complex 9/10 x297.6 FDR 2.9e-22
+C11 n=7 hubs: CDH9, CDH10, CDH6, CDH7, CDH18, CDH12
+    Reactome: Adherens junctions interactions 6/32 x271.3 FDR 3.4e-13
+--- Top terms, resolution 5
+C0 n=538 hubs: TMEM17, LGALS3, PEX19, PTGER3, LYPD3, LGALS8
+    Reactome: Attachment of GPI anchor to uPAR 6/7 x28.2 FDR 1.1e-06
+    Reactome: Ion transport by P-type ATPases 12/48 x8.2 FDR 2.7e-06
+    Reactome: Biosynthesis of the N-glycan precursor (dolichol lipid-linked oligosaccharide, LLO) and transfer to a nascent protein 7/15 x15.3 FDR 2.2e-05
+    Complex: GPI-anchor transamidase complex 5/5 x49.8 FDR 5.0e-07
+    Complex: Dystrophin glycoprotein complex, skeletal muscle variant 4/10 x19.9 FDR 3.8e-03
+    Complex: Dystrophin glycoprotein complex, neuromuscular junction variant 4/10 x19.9 FDR 3.8e-03
+C1 n=515 hubs: GRB2, SRC, FYN, ABL1, CRK, PIK3R1
+    Reactome: FCGR3A-mediated phagocytosis 35/59 x16.4 FDR 6.5e-33
+    Reactome: Constitutive Signaling by Aberrant PI3K in Cancer 39/80 x13.5 FDR 2.0e-32
+    Reactome: RET signaling 27/38 x19.7 FDR 3.1e-28
+    Complex: Interleukin-5 receptor-ligand complex 4/6 x35.7 FDR 2.3e-04
+C2 n=512 hubs: CREB3, STX1A, CREB3L1, TMEM237, TMEM31, HAX1
+    Reactome: Retrograde transport at the Trans-Golgi-Network 14/47 x12.0 FDR 1.1e-09
+    Reactome: COPII-mediated vesicle transport 15/68 x8.9 FDR 1.9e-08
+    Reactome: Serotonin Neurotransmitter Release Cycle 9/18 x20.2 FDR 3.1e-08
+C3 n=503 hubs: FN1, ALB, ITGB1, TGM2, CLU, TGFB1
+    Reactome: Integrin cell surface interactions 55/83 x16.8 FDR 1.8e-54
+    Reactome: ECM proteoglycans 51/72 x18.0 FDR 9.1e-53
+    Reactome: Collagen degradation 45/62 x18.4 FDR 3.5e-47
+    Complex: Membrane attack complex 6/7 x22.6 FDR 2.8e-06
+    Complex: Complement C1 complex 5/5 x26.4 FDR 1.1e-05
+C4 n=502 hubs: CYSRT1, KRTAP10-3, MDFI, KRTAP10-8, KRT31, KRT40
+    Reactome: Keratinization 52/125 x14.3 FDR 1.4e-44
+    Reactome: Generic Transcription Pathway 54/280 x6.6 FDR 5.6e-27
+    Reactome: Formation of the cornified envelope 23/115 x6.9 FDR 5.1e-11
+C5 n=407 hubs: GOLGA2, TRIM27, MTUS2, HSF2BP, CEP70, LZTS2
+    Reactome: Generic Transcription Pathway 23/280 x6.2 FDR 5.7e-10
+    Complex: Radial spoke complex, flagellar variant 6/13 x32.9 FDR 1.4e-06
+    Complex: Radial spoke complex, ciliiar variant 5/11 x32.4 FDR 2.8e-05
+C6 n=365 hubs: PROP1, WWOX, TLE5, RBPMS, DAZAP2, PFDN5
+    Reactome: Keratinization 12/125 x7.7 FDR 9.3e-06
+    Reactome: WNT5:FZD7-mediated leishmania damping 4/12 x26.6 FDR 1.5e-03
+    Reactome: RHO GTPases Activate NADPH Oxidases 4/24 x13.3 FDR 2.3e-02
+C7 n=329 hubs: FBXO6, ABCE1, PLAUR, PTPRK, PTCH1, TAFAZZIN
+    Reactome: Keratan sulfate biosynthesis 15/22 x30.8 FDR 7.2e-18
+    Reactome: Glycosphingolipid catabolism 16/36 x20.1 FDR 4.1e-15
+    Reactome: Sialic acid metabolism 15/32 x21.2 FDR 1.6e-14
+C8 n=269 hubs: IKBKE, ENO1, PCBP1, SOD1, EZR, EIF1B
+    Reactome: Glycolysis 20/29 x35.3 FDR 1.5e-25
+    Reactome: Gluconeogenesis 12/23 x26.7 FDR 9.3e-13
+    Reactome: Interconversion of nucleotide di- and triphosphates 11/29 x19.4 FDR 9.0e-10
+C9 n=253 hubs: TCTN3, RPN1, TMEM216, TCTN2, CANX, DDOST
+    Reactome: Cotranslational targeting of proteins to the endoplasmic reticulum 34/157 x12.6 FDR 1.4e-25
+    Reactome: Maturation of DENV proteins 18/51 x20.5 FDR 5.9e-17
+    Reactome: Regulation of CDH1 posttranslational processing and trafficking to plasma membrane 13/33 x22.9 FDR 1.1e-12
+    Complex: Endoplasmic reticulum membrane complex, EMC8 variant 9/9 x52.7 FDR 6.6e-14
+    Complex: Endoplasmic reticulum membrane complex, EMC9 variant 9/9 x52.7 FDR 6.6e-14
+    Complex: Oligosaccharyltransferase complex B, MAGT1 variant 7/8 x46.1 FDR 1.2e-09
+C10 n=241 hubs: ARRB2, ARRB1, ADRB2, GNAI2, GNB2, GNAI3
+    Reactome: G alpha (i) signalling events 91/223 x20.6 FDR 1.8e-98
+    Reactome: G alpha (s) signalling events 54/130 x20.9 FDR 1.0e-55
+    Reactome: Chemokine receptors bind chemokines 41/59 x35.0 FDR 3.5e-54
+C11 n=241 hubs: TRAF6, TRAF2, IKBKG, TRAF1, IKBKB, TNFRSF1A
+    Reactome: NOD1/2 Signaling Pathway 20/36 x33.7 FDR 2.8e-24
+    Reactome: Interleukin-1 signaling 23/74 x18.9 FDR 5.2e-21
+    Reactome: TNF receptor superfamily (TNFSF) members mediating non-canonical NF-kB pathway 13/17 x46.4 FDR 4.9e-18
+    Complex: sTNF-TNR1A receptor-ligand core complex, BIRC3 variant 7/7 x42.8 FDR 7.7e-10
+    Complex: mTNF-TNR1A receptor-ligand core complex, BIRC3 variant 7/7 x42.8 FDR 7.7e-10
+    Complex: sTNF-TNR1A receptor-ligand core complex, BIRC2 variant 7/7 x42.8 FDR 7.7e-10

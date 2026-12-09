@@ -1,0 +1,56 @@
+Top 1% = 165; in all three lists: 39; core-essential among them: 12.8%
+  top 1% by degree: core-essential 24.8%
+  top 1% by eigenvector: core-essential 46.1%
+  top 1% by betweenness: core-essential 9.7%
+All three lists, by number of interactions in >= 2 papers:
+             symbol  degree  rank_degree  rank_eigenvector  rank_betweenness  degree_2papers  community  core_essential
+entrez_id                                                                                                              
+8452           CUL3    1195            5                 2                 9             668          5           False
+7157           TP53     960           10                56                13             444          3           False
+7316            UBC    1058            9                93                 6             349          4           False
+2099           ESR1     773           17                59                25             318          3           False
+351             APP    2083            1               116                 1             317          0           False
+3320       HSP90AA1     868           14                85                11             296          4           False
+4869           NPM1     731           19                 6                36             285          5           False
+3312          HSPA8     585           34                94                50             239          4           False
+7532          YWHAG     531           40               134                61             199          0           False
+3178        HNRNPA1     687           21                 5                43             197          5           False
+7534          YWHAZ     649           26               150                27             180          0           False
+2885           GRB2    1064            8                89                 5             169          0           False
+3192         HNRNPU     670           22                 3                90             166          5            True
+10075         HUWE1     446           66               157               157             160          4            True
+8454           CUL1     701           20                20                45             145          5           False
+
+Hubs of similar degree:
+                           proteins  essential  clustering  large_complex  participation
+fifth class                                                                             
+1     hub, not bottleneck       340      0.094       0.133          0.171          0.592
+      hub-bottleneck            320      0.041       0.079          0.066          0.660
+2     hub, not bottleneck       208      0.130       0.161          0.284          0.521
+      hub-bottleneck            452      0.071       0.083          0.077          0.658
+3     hub, not bottleneck       139      0.137       0.434          0.568          0.394
+      hub-bottleneck            520      0.073       0.084          0.121          0.636
+4     hub, not bottleneck        69      0.203       0.650          0.536          0.260
+      hub-bottleneck            591      0.142       0.087          0.168          0.626
+5     hub, not bottleneck        22      0.409       0.618          0.636          0.215
+      hub-bottleneck            638      0.248       0.090          0.273          0.588
+hub, not bottleneck: median clustering 0.178, in a complex of >= 10: 31.7%
+hub-bottleneck: median clustering 0.085, in a complex of >= 10: 15.5%
+large complex = False: essential hub, not bottleneck 9.4% (n=531), hub-bottleneck 7.8% (n=2129)
+large complex = True: essential hub, not bottleneck 20.6% (n=247), hub-bottleneck 40.6% (n=392)
+Essential genes in a complex of >= 10: 40.4%; other proteins: 4.7%
+
+Essential genes by community:
+           proteins  essential  share  share_of_all_essential
+community                                                    
+0              3429         27  0.008                   0.040
+1              3076         67  0.022                   0.099
+2              2716         31  0.011                   0.046
+3              2642        127  0.048                   0.187
+4              2465        132  0.054                   0.195
+5              1295        253  0.195                   0.373
+6               593         20  0.034                   0.029
+7               124         15  0.121                   0.022
+8                91          0  0.000                   0.000
+9                21          2  0.095                   0.003
+10               12          4  0.333                   0.006

@@ -1,0 +1,95 @@
+Vertices 16495, edges 310032
+Spearman degree/eigenvector: 0.881
+Top 20 overlap: 7
+Hubs (top 1%): 165, degree >= 340
+Core-essential among hubs: 41/165 (24.8%); all proteins 678/16495 (4.1%); hypergeometric p = 4.05e-21
+AUC of degree for core-essential genes: 0.816 (medians 73 vs 14)
+AUC of eigenvector for core-essential genes: 0.849 (medians 0.005509 vs 0.0006089)
+AUC of degree_2papers for core-essential genes: 0.815 (medians 17 vs 2)
+Core-essential fraction by degree decile (1 = lowest): 0.4%, 0.4%, 0.4%, 1.1%, 1.5%, 3.2%, 3.2%, 5.3%, 7.6%, 18.2%
+Edges reported in >= 2 papers: 69717 (22.5%)
+Edges found in current BioGRID at all: 246772
+
+             symbol  withdrawn_id  degree  degree_centrality  eigenvector  core_essential  rank_degree  rank_eigenvector  degree_2papers  share_2papers  rank_degree_2papers
+entrez_id                                                                                                                                                                   
+351             APP         False    2083             0.1263       0.0480           False            1               116             317         0.1522                    8
+4914          NTRK1         False    1962             0.1190       0.1010           False            2                 1             121         0.0617                   61
+1994         ELAVL1         False    1847             0.1120       0.0710           False            3                15             127         0.0688                   53
+7514           XPO1         False    1233             0.0748       0.0525            True            4                88             105         0.0852                   93
+8452           CUL3         False    1195             0.0725       0.0919           False            5                 2             668         0.5590                    1
+4343          MOV10         False    1155             0.0700       0.0768           False            6                10              66         0.0571                  296
+10482          NXF1         False    1123             0.0681       0.0442            True            7               137              88         0.0784                  150
+2885           GRB2         False    1064             0.0645       0.0523           False            8                89             169         0.1588                   28
+7316            UBC         False    1058             0.0641       0.0518           False            9                93             349         0.3299                    4
+7157           TP53         False     960             0.0582       0.0620           False           10                56             444         0.4625                    2
+1956           EGFR         False     913             0.0554       0.0365           False           11               216             342         0.3746                    5
+4171           MCM2         False     899             0.0545       0.0643           False           12                49              86         0.0957                  158
+1017           CDK2         False     874             0.0530       0.0644           False           13                46             122         0.1396                   60
+3320       HSP90AA1         False     868             0.0526       0.0533           False           14                85             296         0.3410                   11
+10987         COPS5         False     794             0.0481       0.0703           False           15                17             126         0.1587                   57
+2335            FN1         False     786             0.0477       0.0685           False           16                26              32         0.0407                  936
+2099           ESR1         False     773             0.0469       0.0614           False           17                59             318         0.4114                    7
+6045           RNF2         False     743             0.0450       0.0592           False           18                67              78         0.1050                  207
+4869           NPM1         False     731             0.0443       0.0822           False           19                 6             285         0.3899                   12
+8454           CUL1         False     701             0.0425       0.0701           False           20                20             145         0.2068                   39
+3178        HNRNPA1         False     687             0.0417       0.0841           False           21                 5             197         0.2868                   22
+3192         HNRNPU         False     670             0.0406       0.0879            True           22                 3             166         0.2478                   29
+55832         CAND1         False     666             0.0404       0.0723           False           23                13              61         0.0916                  348
+51547         SIRT7         False     664             0.0403       0.0526           False           24                87              19         0.0286                 1814
+4223          MEOX2         False     659             0.0400       0.0116           False           25               741              63         0.0956                  324
+
+Top 15 by eigenvector:
+            symbol  degree  rank_degree  eigenvector
+entrez_id                                           
+4914         NTRK1    1962            2     0.101010
+8452          CUL3    1195            5     0.091878
+3192        HNRNPU     670           22     0.087891
+1660          DHX9     509           46     0.086455
+3178       HNRNPA1     687           21     0.084115
+4869          NPM1     731           19     0.082198
+26986       PABPC1     493           48     0.080848
+23450        SF3B3     482           52     0.079502
+1915        EEF1A1     594           32     0.076970
+4343         MOV10    1155            6     0.076781
+23451        SF3B1     432           76     0.073971
+6202          RPS8     439           72     0.073247
+55832        CAND1     666           23     0.072342
+9775        EIF4A3     437           73     0.071758
+1994        ELAVL1    1847            3     0.071028
+
+Top 15 by degree, counting only interactions in >= 2 papers:
+             symbol  degree_2papers  degree  rank_degree
+entrez_id                                               
+8452           CUL3             668    1195            5
+7157           TP53             444     960           10
+4609            MYC             360     573           37
+7316            UBC             349    1058            9
+1956           EGFR             342     913           11
+6117           RPA1             333     482           52
+2099           ESR1             318     773           17
+351             APP             317    2083            1
+6118           RPA2             308     454           59
+5071           PRKN             297     408           84
+3320       HSP90AA1             296     868           14
+4869           NPM1             285     731           19
+3065          HDAC1             280     579           36
+6119           RPA3             277     391           98
+2033          EP300             241     518           44
+
+Degree top 200 with the lowest eigenvector rank:
+              symbol  degree  rank_degree  rank_eigenvector  mean_neighbour_degree
+entrez_id                                                                         
+386681     KRTAP10-8     371          119              2309                   63.0
+388677     NOTCH2NLA     355          140              2081                   66.0
+386682     KRTAP10-3     454           59              1925                   59.0
+4188            MDFI     412           82              1756                   55.0
+200728        TMEM17     401           89              1702                   45.0
+5626           PROP1     350          147              1598                   64.0
+375791        CYSRT1     526           41              1577                   61.0
+26123          TCTN3     314          194              1493                   54.0
+125115         KRT40     358          135              1286                   72.0
+23281          MTUS2     348          150              1228                   73.0
+3881           KRT31     366          124              1176                   79.0
+9463           PICK1     398           91              1132                   68.0
+
+Mean neighbour degree, median over degree top 200: 166

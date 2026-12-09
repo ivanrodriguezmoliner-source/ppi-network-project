@@ -1,0 +1,198 @@
+{
+ "nodes": 16508,
+ "edges": 310040,
+ "density": 0.0022755433446896675,
+ "degree_mean": 37.562393990792344,
+ "degree_median": 15.0,
+ "degree_max": 2083,
+ "degree_1_fraction": 0.08171795493094257,
+ "top1pct_vertices": 166,
+ "top1pct_share_of_edge_ends": 0.13612920913430526,
+ "degree_above_mean_fraction": 0.26429609886115824,
+ "components": 6,
+ "largest_component_nodes": 16495,
+ "largest_component_edges": 310032,
+ "small_components": [
+  [
+   "ARTN",
+   "GFRA3"
+  ],
+  [
+   "CLEC2A",
+   "KLRF2"
+  ],
+  [
+   "UTS2",
+   "UTS2B",
+   "UTS2R"
+  ],
+  [
+   "SCUBE1",
+   "SCUBE2",
+   "SCUBE3"
+  ],
+  [
+   "TAS1R1",
+   "TAS1R2",
+   "TAS1R3"
+  ]
+ ],
+ "average_distance": 3.0678553413362435,
+ "average_distance_95_margin": 0.022598103229745998,
+ "pairs_within_3": 0.7810491087668243,
+ "pairs_within_4": 0.9852409967260822,
+ "diameter_lower_bound": 8,
+ "diameter_upper_bound": 10,
+ "average_clustering": 0.13717321272642288,
+ "transitivity": 0.12594370375608774,
+ "triangles": 2308069,
+ "clustering_equal_density_random": 0.0022790728497706072,
+ "assortativity": -0.05037481177598086,
+ "louvain": [
+  {
+   "seed": 42,
+   "modularity": 0.3823034491944771,
+   "communities": 15,
+   "sizes": [
+    3902,
+    2725,
+    2668,
+    1688,
+    1483,
+    1447,
+    1213,
+    662,
+    470,
+    118,
+    94,
+    9,
+    7,
+    6,
+    3
+   ]
+  },
+  {
+   "seed": 43,
+   "modularity": 0.38207145687361554,
+   "communities": 15,
+   "sizes": [
+    2712,
+    2693,
+    2689,
+    2449,
+    2012,
+    1455,
+    986,
+    566,
+    494,
+    197,
+    131,
+    50,
+    45,
+    13,
+    3
+   ]
+  },
+  {
+   "seed": 44,
+   "modularity": 0.38239914501442446,
+   "communities": 13,
+   "sizes": [
+    3141,
+    3012,
+    2682,
+    2498,
+    2301,
+    1423,
+    650,
+    499,
+    140,
+    77,
+    47,
+    18,
+    7
+   ]
+  },
+  {
+   "seed": 45,
+   "modularity": 0.38693655107808095,
+   "communities": 14,
+   "sizes": [
+    3169,
+    2849,
+    2591,
+    2482,
+    2444,
+    915,
+    779,
+    557,
+    423,
+    175,
+    49,
+    48,
+    7,
+    7
+   ]
+  },
+  {
+   "seed": 46,
+   "modularity": 0.3868739548395115,
+   "communities": 16,
+   "sizes": [
+    2738,
+    2720,
+    2365,
+    2180,
+    1840,
+    1521,
+    1293,
+    1065,
+    520,
+    121,
+    55,
+    47,
+    10,
+    7,
+    7,
+    6
+   ]
+  }
+ ],
+ "distance_histogram": [
+  0,
+  37021,
+  2669426,
+  10176177,
+  3367941,
+  235678,
+  7651,
+  106
+ ],
+ "random_mean": {
+  "nodes": 16493.4,
+  "average_clustering": 0.04655283572009761,
+  "transitivity": 0.03677286873937177,
+  "average_distance": 2.953105946631608,
+  "assortativity": -0.05571509468296062,
+  "modularity": 0.11644276692261513,
+  "communities": 11.0
+ },
+ "random_min": {
+  "nodes": 16491.0,
+  "average_clustering": 0.04608079817441958,
+  "transitivity": 0.03666865725980449,
+  "average_distance": 2.9300533592044626,
+  "assortativity": -0.05617167046122935,
+  "modularity": 0.1140145872327195,
+  "communities": 9.0
+ },
+ "random_max": {
+  "nodes": 16495.0,
+  "average_clustering": 0.04706356818030975,
+  "transitivity": 0.03704473094143487,
+  "average_distance": 2.9761679805942998,
+  "assortativity": -0.054760035533640346,
+  "modularity": 0.11793029305125123,
+  "communities": 13.0
+ }
+}

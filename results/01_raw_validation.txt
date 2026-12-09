@@ -1,0 +1,9 @@
+Raw network validation
+----------------------
+Lines in file: 342353
+Number of nodes: 21557 (SNAP: 21557)
+Number of edges: 342353 (SNAP: 342353)
+Self-loops: 3717
+Edges between different proteins: 338636
+Connected components: 26
+Component sizes: [21521, 4, 3, 3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]

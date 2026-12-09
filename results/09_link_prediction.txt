@@ -1,0 +1,198 @@
+Test 1: 31003 hidden edges, 279029 kept
+method       AUC(random pairs)  AUC(pairs of similar degree)
+jaccard      0.862              0.722
+adamic_adar  0.883              0.699
+l3           0.944              0.670
+degree       0.905              0.516
+Hidden edges among the k best predictions (all):
+jaccard      k=100: 0.0%  k=500: 0.0%  k=1000: 0.0%  k=5000: 0.0%  k=10000: 4.9%
+adamic_adar  k=100: 43.0%  k=500: 58.6%  k=1000: 61.6%  k=5000: 51.1%  k=10000: 34.2%
+l3           k=100: 52.0%  k=500: 55.6%  k=1000: 54.1%  k=5000: 42.0%  k=10000: 28.4%
+degree       k=100: 8.0%  k=500: 8.6%  k=1000: 7.4%  k=5000: 6.2%  k=10000: 5.5%
+Hidden edges among the k best predictions (restricted):
+jaccard      k=100: 9.0%  k=500: 30.8%  k=1000: 35.1%  k=5000: 15.4%  k=10000: 9.7%
+adamic_adar  k=100: 84.0%  k=500: 72.6%  k=1000: 47.3%  k=5000: 17.4%  k=10000: 12.2%
+l3           k=100: 100.0%  k=500: 69.2%  k=1000: 42.0%  k=5000: 16.6%  k=10000: 11.2%
+degree       k=100: 1.0%  k=500: 0.2%  k=1000: 0.1%  k=5000: 0.2%  k=10000: 0.2%
+
+Test 2: 697081 pairs in current BioGRID and not in our network
+Non-adjacent pairs 135724233; chance level 0.51%
+Restricted test: 9353 proteins with degree 10-149
+
+=== all
+random pairs: reported now 0.60%, share a complex 0.00%, share a pathway 0.60%
+pairs of similar degree: reported now 3.33%, share a complex 0.02%, share a pathway 2.85%
+jaccard      now                  k=100: 0.0%  k=500: 3.0%  k=1000: 1.5%  k=5000: 0.4%  k=10000: 0.8%
+jaccard      first_2018_or_later  k=100: 0.0%  k=500: 1.0%  k=1000: 0.5%  k=5000: 0.1%  k=10000: 0.6%
+jaccard      two_papers           k=100: 0.0%  k=500: 1.8%  k=1000: 0.9%  k=5000: 0.2%  k=10000: 0.2%
+jaccard      top 500: share a complex 0.0%, share a pathway 0.8%
+adamic_adar  now                  k=100: 8.0%  k=500: 12.6%  k=1000: 15.1%  k=5000: 18.9%  k=10000: 17.9%
+adamic_adar  first_2018_or_later  k=100: 6.0%  k=500: 9.8%  k=1000: 11.5%  k=5000: 14.4%  k=10000: 13.8%
+adamic_adar  two_papers           k=100: 2.0%  k=500: 3.6%  k=1000: 4.3%  k=5000: 4.9%  k=10000: 4.1%
+adamic_adar  top 500: share a complex 1.2%, share a pathway 19.8%
+l3           now                  k=100: 11.0%  k=500: 12.4%  k=1000: 14.3%  k=5000: 18.7%  k=10000: 18.0%
+l3           first_2018_or_later  k=100: 10.0%  k=500: 9.8%  k=1000: 11.2%  k=5000: 14.5%  k=10000: 13.8%
+l3           two_papers           k=100: 1.0%  k=500: 3.4%  k=1000: 3.4%  k=5000: 3.9%  k=10000: 3.8%
+l3           top 500: share a complex 0.2%, share a pathway 11.8%
+degree       now                  k=100: 12.0%  k=500: 10.6%  k=1000: 11.6%  k=5000: 11.9%  k=10000: 12.2%
+degree       first_2018_or_later  k=100: 7.0%  k=500: 8.2%  k=1000: 8.8%  k=5000: 9.1%  k=10000: 9.2%
+degree       two_papers           k=100: 4.0%  k=500: 2.8%  k=1000: 2.4%  k=5000: 2.1%  k=10000: 2.1%
+degree       top 500: share a complex 0.0%, share a pathway 13.0%
+
+=== restricted
+random pairs: reported now 0.72%, share a complex 0.01%, share a pathway 0.74%
+pairs of similar degree: reported now 1.42%, share a complex 0.01%, share a pathway 1.27%
+jaccard      now                  k=100: 4.0%  k=500: 5.6%  k=1000: 9.9%  k=5000: 10.2%  k=10000: 9.2%
+jaccard      first_2018_or_later  k=100: 2.0%  k=500: 4.6%  k=1000: 7.8%  k=5000: 7.4%  k=10000: 6.6%
+jaccard      two_papers           k=100: 1.0%  k=500: 1.0%  k=1000: 2.5%  k=5000: 3.3%  k=10000: 3.1%
+jaccard      top 500: share a complex 22.0%, share a pathway 57.6%
+adamic_adar  now                  k=100: 21.0%  k=500: 10.6%  k=1000: 9.9%  k=5000: 11.1%  k=10000: 10.8%
+adamic_adar  first_2018_or_later  k=100: 19.0%  k=500: 8.8%  k=1000: 8.2%  k=5000: 8.7%  k=10000: 8.1%
+adamic_adar  two_papers           k=100: 4.0%  k=500: 2.0%  k=1000: 1.8%  k=5000: 2.3%  k=10000: 2.5%
+adamic_adar  top 500: share a complex 26.2%, share a pathway 48.2%
+l3           now                  k=100: 12.0%  k=500: 8.6%  k=1000: 10.2%  k=5000: 10.2%  k=10000: 8.8%
+l3           first_2018_or_later  k=100: 10.0%  k=500: 7.4%  k=1000: 7.7%  k=5000: 8.1%  k=10000: 6.7%
+l3           two_papers           k=100: 2.0%  k=500: 1.2%  k=1000: 1.9%  k=5000: 1.7%  k=10000: 1.5%
+l3           top 500: share a complex 4.0%, share a pathway 22.2%
+degree       now                  k=100: 3.0%  k=500: 2.6%  k=1000: 3.3%  k=5000: 3.6%  k=10000: 3.7%
+degree       first_2018_or_later  k=100: 3.0%  k=500: 2.4%  k=1000: 2.4%  k=5000: 2.8%  k=10000: 3.0%
+degree       two_papers           k=100: 0.0%  k=500: 0.2%  k=1000: 0.3%  k=5000: 0.5%  k=10000: 0.4%
+degree       top 500: share a complex 0.2%, share a pathway 3.4%
+
+Top 20 jaccard, all
+ rank     symbol_a  degree_a symbol_b  degree_b  score  biogrid_papers  biogrid_first_year  share_complex  share_pathway
+    1       ADGRG2         1     LGI3         1    1.0               0                   0          False          False
+    2       ADGRG2         1     RGP1         1    1.0               0                   0          False          False
+    3        GPA33         1    DEMA1         1    1.0               0                   0          False          False
+    4        GPA33         1  CYP4F11         1    1.0               0                   0          False          False
+    5      ANGPTL2         1  ANGPTL5         1    1.0               0                   0          False          False
+    6 TGIF2-RAB5IF         1    XRRA1         1    1.0               0                   0          False          False
+    7 TGIF2-RAB5IF         1    CPEB3         1    1.0               0                   0          False          False
+    8 TGIF2-RAB5IF         1   ZNF761         1    1.0               0                   0          False          False
+    9 TGIF2-RAB5IF         1    RAB20         1    1.0               0                   0          False          False
+   10 TGIF2-RAB5IF         1   ATP10D         1    1.0               0                   0          False          False
+   11 TGIF2-RAB5IF         1 ANKRD33B         1    1.0               0                   0          False          False
+   12        XRRA1         1    CPEB3         1    1.0               0                   0          False          False
+   13        XRRA1         1   ZNF761         1    1.0               0                   0          False          False
+   14        XRRA1         1    RAB20         1    1.0               0                   0          False          False
+   15        XRRA1         1   ATP10D         1    1.0               0                   0          False          False
+   16        XRRA1         1 ANKRD33B         1    1.0               0                   0          False          False
+   17        CPEB3         1   ZNF761         1    1.0               0                   0          False          False
+   18        CPEB3         1    RAB20         1    1.0               0                   0          False          False
+   19        CPEB3         1   ATP10D         1    1.0               0                   0          False          False
+   20        CPEB3         1 ANKRD33B         1    1.0               0                   0          False          False
+
+Top 20 adamic_adar, all
+ rank symbol_a  degree_a symbol_b  degree_b      score  biogrid_papers  biogrid_first_year  share_complex  share_pathway
+    1     NXF1      1123    MOV10      1155 229.006692               0                   0          False          False
+    2    NTRK1      1962    SIRT7       664  97.855819               0                   0          False          False
+    3      APP      2083   ELAVL1      1847  88.151296               0                   0          False          False
+    4    NTRK1      1962     CUL7       647  88.134012               0                   0          False          False
+    5    NTRK1      1962     NXF1      1123  84.020819               0                   0          False          False
+    6    NTRK1      1962      FN1       786  83.004643               0                   0          False          False
+    7      APP      2083    NTRK1      1962  81.051894               0                   0          False          False
+    8    NTRK1      1962    OBSL1       616  78.836705               0                   0          False          False
+    9    NTRK1      1962     RNF2       743  77.532782               0                   0          False          False
+   10    SHMT2       408     NXF1      1123  76.187536               0                   0          False          False
+   11      FN1       786    VCAM1       443  75.973785               0                   0          False           True
+   12    NTRK1      1962    CCDC8       544  74.489770               0                   0          False          False
+   13    NTRK1      1962    FBXO6       608  73.181414               0                   0          False          False
+   14     MCM2       899     CUL3      1195  72.153484               0                   0          False          False
+   15    SHMT2       408    MOV10      1155  70.275214               0                   0          False          False
+   16     CUL3      1195     CUL7       647  69.382427               1                2022          False           True
+   17    NTRK1      1962     ESR1       773  67.921319               0                   0          False          False
+   18    OBSL1       616     CUL3      1195  65.179266               0                   0          False           True
+   19     CUL3      1195      FN1       786  64.992869               0                   0          False          False
+   20    SIRT7       664    OBSL1       616  64.701685               0                   0          False          False
+
+Top 20 l3, all
+ rank symbol_a  degree_a symbol_b  degree_b      score  biogrid_papers  biogrid_first_year  share_complex  share_pathway
+    1      APP      2083    NTRK1      1962 343.917876               0                   0          False          False
+    2    NTRK1      1962     TP53       960 291.185434               0                   0          False          False
+    3    NTRK1      1962      FN1       786 274.791114               0                   0          False          False
+    4    NTRK1      1962     NXF1      1123 261.964558               0                   0          False          False
+    5    NTRK1      1962     ESR1       773 255.021882               0                   0          False          False
+    6    NTRK1      1962     CUL7       647 250.391302               0                   0          False          False
+    7      APP      2083   ELAVL1      1847 245.326949               0                   0          False          False
+    8    NTRK1      1962     RNF2       743 232.774207               0                   0          False          False
+    9    NTRK1      1962    OBSL1       616 231.954558               0                   0          False          False
+   10    NTRK1      1962    SIRT7       664 225.319494               0                   0          False          False
+   11     TP53       960     CUL3      1195 218.220465               1                2022          False          False
+   12     MCM2       899     CUL3      1195 215.523310               0                   0          False          False
+   13     CUL3      1195     XPO1      1233 214.233107               1                2022          False          False
+   14     CDK2       874     CUL3      1195 211.997606               0                   0          False          False
+   15     CUL3      1195      FN1       786 207.842781               0                   0          False          False
+   16      UBC      1058   ELAVL1      1847 203.232883               0                   0          False          False
+   17    NTRK1      1962    ITGA4       523 199.470163               0                   0          False          False
+   18      APP      2083     XPO1      1233 198.749603               0                   0          False          False
+   19      APP      2083     TP53       960 198.717585               0                   0          False          False
+   20      APP      2083      UBC      1058 198.601066               0                   0          False           True
+
+Top 20 jaccard, restricted
+ rank symbol_a  degree_a symbol_b  degree_b    score  biogrid_papers  biogrid_first_year  share_complex  share_pathway
+    1    PDE1C        18    PDE6C        18 1.000000               0                   0          False          False
+    2   COX7B2        15   COX7A1        15 1.000000               0                   0          False          False
+    3    H3C11        65     H3C8        66 0.984848               0                   0           True           True
+    4    H3C11        65     H3C7        66 0.984848               1                2021           True           True
+    5    H4C12        56    H4C13        57 0.982456               0                   0           True           True
+    6     H3C4        66     H3C8        66 0.970149               0                   0           True           True
+    7    H3C11        65    H3C10        67 0.970149               0                   0           True           True
+    8     H3C8        66     H3C7        66 0.970149               0                   0           True           True
+    9     H4C4        56    H4C12        56 0.964912               0                   0           True           True
+   10     NT5M        27   NT5C1B        28 0.964286               0                   0          False          False
+   11     H3C8        66    H3C10        67 0.955882               0                   0           True           True
+   12    H3C10        67     H3C7        66 0.955882               0                   0           True           True
+   13     H3C4        66    H3C11        65 0.955224               0                   0           True           True
+   14     H4C4        56     H4C8        59 0.949153               0                   0           True           True
+   15    H4C15        57     H4C4        56 0.948276               0                   0           True           True
+   16     H4C4        56    H4C13        57 0.948276               0                   0           True           True
+   17     H4C4        56     H4C3        55 0.947368               0                   0           True           True
+   18     H4C4        56     H4C2        55 0.947368               0                   0           True           True
+   19    H4C12        56     H4C3        55 0.947368               0                   0           True           True
+   20    H4C12        56     H4C2        55 0.947368               0                   0           True           True
+
+Top 20 adamic_adar, restricted
+ rank  symbol_a  degree_a  symbol_b  degree_b     score  biogrid_papers  biogrid_first_year  share_complex  share_pathway
+    1     PRKCH       119     PRKCQ       136 23.181841               0                   0          False           True
+    2 GABARAPL1       118  MAP1LC3B       124 20.074033               0                   0          False           True
+    3   UQCRFS1       129    UQCRC1       114 19.732548               1                2025           True           True
+    4 KRTAP10-5       130 KRTAP10-1       111 18.832421               1                2023          False           True
+    5   UQCRFS1       129     UQCRH        90 18.679586               1                2021           True           True
+    6     UQCRQ       132    UQCR10        80 18.650763               1                2021           True           True
+    7      CYTB        73    UQCRC1       114 18.448084               0                   0           True           True
+    8    UQCR10        80     UQCRH        90 18.424984               1                2021           True           True
+    9     UQCRQ       132      CYTB        73 18.422237               2                2017           True           True
+   10   UQCRFS1       129    UQCR10        80 18.358275               1                2021           True           True
+   11    UQCR10        80    UQCRC1       114 18.358275               1                2021           True           True
+   12    UQCR10        80      CYTB        73 18.216468               1                2021           True           True
+   13      CYTB        73     UQCRH        90 18.216468               2                2017           True           True
+   14    UQCR11        73   UQCRFS1       129 18.208933               0                   0           True           True
+   15    UQCR11        73     UQCRB       111 18.208933               0                   0           True           True
+   16    UQCR11        73    UQCRC1       114 18.208933               0                   0           True           True
+   17    UQCR11        73     UQCRH        90 18.208933               0                   0           True           True
+   18    UQCR11        73    UQCR10        80 18.004133               0                   0           True           True
+   19    UQCR11        73      CYTB        73 18.004133               0                   0           True           True
+   20    NUFIP1        95     DGUOK        65 17.080896               0                   0          False          False
+
+Top 20 l3, restricted
+ rank symbol_a  degree_a symbol_b  degree_b     score  biogrid_papers  biogrid_first_year  share_complex  share_pathway
+    1      PNN       138   ZNF207       148 43.806750               0                   0          False          False
+    2      PNN       138  SNRNP27       138 43.278463               0                   0          False           True
+    3      PNN       138    PPIL2       148 43.176750               0                   0          False           True
+    4   PAXBP1       136      PNN       138 43.049928               0                   0          False          False
+    5      PNN       138    BUD13       141 43.030805               0                   0          False           True
+    6      PNN       138    THOC3       142 42.986764               0                   0          False          False
+    7   ZCCHC8       126   ZNF207       148 42.964400               0                   0          False          False
+    8      PNN       138   CFAP20       135 42.861272               2                2017          False          False
+    9      PNN       138     TRIR       138 42.722059               0                   0          False          False
+   10   ZCCHC8       126  SNRNP27       138 42.400405               0                   0          False          False
+   11   ZCCHC8       126    PPIL2       148 42.274956               0                   0          False          False
+   12   PAXBP1       136   ZCCHC8       126 42.216291               0                   0          False          False
+   13   ZCCHC8       126    THOC3       142 42.201271               0                   0          False          False
+   14   ZCCHC8       126    BUD13       141 42.131807               0                   0          False          False
+   15   ZCCHC8       126   CFAP20       135 41.981578               0                   0          False          False
+   16   ZCCHC8       126     TRIR       138 41.920826               0                   0          False          False
+   17     LSM3       120   ZNF207       148 41.330489               0                   0          False          False
+   18    PPIL2       148     LSM3       120 40.867745               0                   0          False           True
+   19  SNRNP27       138     LSM3       120 40.823071               0                   0           True           True
+   20   PAXBP1       136     LSM3       120 40.822496               1                2021          False          False
