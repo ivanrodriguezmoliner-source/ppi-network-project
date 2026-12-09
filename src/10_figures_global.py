@@ -1,4 +1,4 @@
-"""Figures for Task 2 and for analysis A (hubs)."""
+"""Figures 1 to 4."""
 import json
 
 import numpy as np
@@ -7,13 +7,12 @@ from scipy import stats
 
 from config import RESULTS
 from network_io import load_human
-from plot_style import AQUA, BLUE, GREY, LIGHT, ORANGE, annotate, plt, save
+from plot_style import BLUE, GREY, LIGHT, ORANGE, annotate, plt, save
 
 r = json.loads((RESULTS / "04_global_properties.json").read_text())
 null = pd.read_csv(RESULTS / "04_random_networks.csv")
 G = load_human()
 
-# Figure 1: degree distribution
 deg = np.sort([d for _, d in G.degree()])
 k = np.unique(deg)
 ccdf = 1 - np.searchsorted(deg, k) / len(deg)
@@ -33,7 +32,6 @@ ax.set(xlabel="Degree k (number of interaction partners)",
 ax.legend(loc="upper center", bbox_to_anchor=(.5, 1.2), fontsize=8)
 save(fig, "fig1_degree_distribution")
 
-# Figure 2: distances
 h = np.array(r["distance_histogram"]) / sum(r["distance_histogram"])
 fig, ax = plt.subplots(figsize=(5.2, 3.2))
 b = ax.bar(range(1, len(h)), 100 * h[1:], width=.75, color=BLUE)
@@ -43,7 +41,6 @@ ax.set(xlabel="Distance (edges in the shortest path)", ylabel="Pairs of proteins
        xticks=range(1, len(h)))
 save(fig, "fig2_distances")
 
-# Figure 3: real network against random networks with the same degrees
 real = {"average_clustering": r["average_clustering"],
         "average_distance": r["average_distance"],
         "modularity": r["louvain"][0]["modularity"]}
@@ -58,7 +55,6 @@ for ax, (key, value), title in zip(axes, real.items(), titles):
 fig.tight_layout()
 save(fig, "fig3_real_vs_random")
 
-# Figure 4: hubs
 t = pd.read_csv(RESULTS / "06_hubs.csv", dtype={"entrez_id": str})
 fig, (a, c) = plt.subplots(1, 2, figsize=(9, 3.9), gridspec_kw={"width_ratios": [1.5, 1]})
 o, e = t[~t["core_essential"]], t[t["core_essential"]]

@@ -1,12 +1,4 @@
-"""Phase 2, step 3: build the human network used in the analyses.
-
-1. Remove non-human proteins.
-2. Merge IDs that NCBI has replaced, so each gene is one vertex.
-3. Remove vertices that NCBI does not classify as proteins (RNA genes,
-   pseudogenes, unknown) and withdrawn IDs.
-4. Remove self-loops.
-5. Remove vertices left without edges.
-"""
+"""Build the human protein network."""
 import networkx as nx
 import pandas as pd
 
@@ -31,7 +23,6 @@ def mean_clustering(H):
 
 log("Original network", G)
 
-# 1. Non-human proteins
 is_human = genes["taxid"] == str(HUMAN_TAXID)
 other = {v for v in G if not is_human[v]}
 touching = sum((u in other) or (v in other) for u, v in G.edges())
@@ -39,7 +30,6 @@ both = sum((u in other) and (v in other) for u, v in G.edges())
 H = G.subgraph(set(G) - other).copy()
 log("1. Human proteins only", H)
 
-# 2. Replaced IDs (follow the chain in case a replacement was also replaced)
 def current(v):
     seen = {v}
     while genes.loc[v, "current_id"] not in ("", "0"):
@@ -53,26 +43,21 @@ def current(v):
 new_id = {v: current(v) for v in H}
 replaced = [v for v in H if new_id[v] != v]
 assert all(is_human[v] for v in new_id.values())
-H = nx.relabel_nodes(H, new_id)          # vertices with the same new ID merge
+H = nx.relabel_nodes(H, new_id)
 log("2. Replaced IDs merged", H)
 
-# 3. Keep proteins. "other" holds immunoglobulin and T-cell receptor genes,
-# which do produce proteins.
 gene_type = pd.read_csv(GENE_TYPES, dtype=str).set_index("GeneID")["type_of_gene"]
 types = pd.Series({v: gene_type.get(v, "withdrawn ID") for v in H})
 H.remove_nodes_from(types.index[~types.isin(["protein-coding", "other"])])
 log("3. Non-protein genes removed", H)
 
-# 4. Self-loops (the course defines edges between different vertices)
 H.remove_edges_from(list(nx.selfloop_edges(H)))
 log("4. Self-loops removed", H)
 
-# 5. Vertices without edges
 isolated = list(nx.isolates(H))
 H.remove_nodes_from(isolated)
 log("5. Isolated vertices removed", H)
 
-# Save with sorted edges so the file is identical in every run
 edges = sorted(tuple(sorted(e, key=int)) for e in H.edges())
 HUMAN_PPI.write_text("".join(f"{u}\t{v}\n" for u, v in edges))
 

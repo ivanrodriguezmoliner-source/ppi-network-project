@@ -1,10 +1,9 @@
-"""Figures for analyses B (bottlenecks), C (communities) and D (link prediction)."""
-import matplotlib.colors as mcolors
+"""Figures 5 to 8."""
 import networkx as nx
 import numpy as np
 import pandas as pd
 
-from config import RESULTS, SEED
+from config import RESULTS
 from network_io import largest_component, load_human
 from plot_style import AQUA, BLUE, GREY, LIGHT, ORANGE, annotate, plt, save
 
@@ -15,13 +14,11 @@ enriched = pd.read_csv(RESULTS / "07_enrichment.csv")
 
 
 def label(c):
-    """Most significant Reactome pathway of a community."""
     x = enriched[(enriched["resolution"] == 1) & (enriched["community"] == c)
                  & (enriched["source"] == "Reactome")]
     return "" if x.empty else x.iloc[0]["set_name"]
 
 
-# Figure 5: bottlenecks
 t = pd.read_csv(RESULTS / "08_bottlenecks.csv", dtype={"entrez_id": str})
 fig, (a, b) = plt.subplots(1, 2, figsize=(9, 3.9), gridspec_kw={"width_ratios": [1.3, 1]})
 x = t[t["betweenness"] > 0]
@@ -48,7 +45,6 @@ b.legend(fontsize=8)
 fig.tight_layout()
 save(fig, "fig5_bottlenecks")
 
-# Figure 6: network of communities
 size = com.value_counts()
 big = [c for c in size.index if size[c] >= 100]
 Q = nx.Graph()
@@ -75,7 +71,6 @@ ax.set(xlim=(-2.9, 2.9), ylim=(-1.6, 1.6))
 ax.axis("off")
 save(fig, "fig6_communities")
 
-# Figure 7: respiratory complex III, recorded and predicted interactions
 names = ["UQCRC1", "UQCRC2", "UQCRFS1", "UQCRB", "UQCRQ", "UQCRH", "UQCR10", "UQCR11",
          "CYC1", "CYTB"]
 node = {C.nodes[v]["symbol"]: v for v in C}
@@ -104,7 +99,6 @@ save(fig, "fig7_complex_iii")
 print("Complex III:", len(names), "proteins;", len(known), "known,", len(new),
       "predicted and confirmed,", len(open_), "predicted and open")
 
-# Figure 8: link prediction
 auc = pd.read_csv(RESULTS / "09_auc.csv")
 prec = pd.read_csv(RESULTS / "09_precision.csv")
 nice = {"jaccard": "Jaccard", "adamic_adar": "Adamic-Adar", "l3": "L3 paths",

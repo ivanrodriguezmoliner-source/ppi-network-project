@@ -1,18 +1,4 @@
-"""Task 3, analysis D: link prediction.
-
-Question: which interactions might be missing from the dataset?
-Scores (N = neighbours, k = degree):
-  jaccard      |N(u) & N(v)| / |N(u) | N(v)|
-  adamic_adar  sum over shared neighbours w of 1 / log k(w)
-  l3           paths of length 3, u-a-b-v, each weighted 1 / sqrt(k(a) k(b))
-               (Kovacs et al. 2019)
-  degree       k(u) * k(v), a baseline that ignores who the neighbours are
-Test 1: hide 10% of the edges and try to recover them.
-Test 2: check the predictions against the current BioGRID release.
-Both tests are repeated without hubs and without proteins of very low degree.
-Two proteins used as baits in large screens share many partners, so they get
-a high score even if they never meet.
-"""
+"""Analysis D: link prediction."""
 import networkx as nx
 import numpy as np
 import pandas as pd
@@ -25,7 +11,7 @@ from stats_tools import auc
 METHODS = ["jaccard", "adamic_adar", "l3", "degree"]
 TOP = 10000
 KS = [100, 500, 1000, 5000, 10000]
-MIN_DEGREE = 10            # limits of the restricted test
+MIN_DEGREE = 10
 MAX_PERCENTILE = 95
 rng = np.random.default_rng(SEED)
 
@@ -52,7 +38,6 @@ def weights(A):
 
 
 def score_rows(A, w, rows):
-    """Scores of some vertices against all the others (dense arrays)."""
     k, _, Aaa, M = w
     X = A[rows]
     common = (X @ A).toarray()
@@ -63,7 +48,6 @@ def score_rows(A, w, rows):
 
 
 def score_pairs(A, w, pairs):
-    """Scores of a list of pairs, grouped by their first vertex."""
     out = {m: np.empty(len(pairs)) for m in METHODS}
     first = np.unique(pairs[:, 0])
     for i in range(0, len(first), 500):
@@ -77,13 +61,11 @@ def score_pairs(A, w, pairs):
 
 
 def moderate(A):
-    """Vertices that are neither hubs nor almost unconnected."""
     k = np.asarray(A.sum(1)).ravel()
     return (k >= MIN_DEGREE) & (k <= np.percentile(k, MAX_PERCENTILE))
 
 
 def top_candidates(A, w, allowed=None):
-    """The TOP best-scored pairs u < v that are not edges, for each method."""
     allowed = np.ones(n, bool) if allowed is None else allowed
     best = {m: (np.empty(0), np.empty((0, 2), int)) for m in METHODS}
     for i in range(0, n, 500):
@@ -102,8 +84,6 @@ def top_candidates(A, w, allowed=None):
 
 
 def random_non_edges(A, size, degree_weighted, allowed=None):
-    """Pairs without an edge. If degree_weighted, vertices are drawn in
-    proportion to their degree, as the ends of real edges are."""
     k = np.asarray(A.sum(1)).ravel()
     k = k if allowed is None else k * allowed
     p = k / k.sum() if degree_weighted else None
@@ -121,14 +101,12 @@ def random_non_edges(A, size, degree_weighted, allowed=None):
 
 
 lines = []
-# Test 1 ---------------------------------------------------------------
 mask = np.zeros(len(edges), bool)
 mask[rng.choice(len(edges), len(edges) // 10, replace=False)] = True
 hidden, train = edges[mask], edges[~mask]
 A = matrix(train)
 w = weights(A)
 
-# Our formulas must agree with NetworkX
 T = nx.Graph()
 T.add_nodes_from(range(n))
 T.add_edges_from(train.tolist())
@@ -158,7 +136,6 @@ for scope, allowed in (("all", None), ("restricted", moderate(A))):
         prec += [(scope, m, "hidden", k, hit[k - 1] / k) for k in KS]
         lines.append(f"{m:12s} " + "  ".join(f"k={k}: {hit[k - 1] / k:.1%}" for k in KS))
 
-# Test 2 ---------------------------------------------------------------
 A = matrix(edges)
 w = weights(A)
 bg = pd.read_csv(DATA / "reference/biogrid.csv", dtype={"a": str, "b": str})
@@ -174,7 +151,6 @@ lines += ["", f"Test 2: {len(new)} pairs in current BioGRID and not in our netwo
 late = {e for e in new if 2018 <= info[e][1] < 9999}
 multi = {e for e in new if info[e][0] >= 2}
 
-# Do the two proteins share a known complex or pathway?
 member = {}
 for name in ("complexes", "pathways"):
     sets = pd.read_csv(DATA / f"reference/{name}.csv", dtype=str)

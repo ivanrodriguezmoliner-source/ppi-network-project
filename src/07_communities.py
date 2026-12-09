@@ -1,8 +1,4 @@
-"""Task 3, analysis C: Louvain community detection.
-
-Question: do the communities match known protein complexes and pathways?
-Runs before the betweenness analysis, which uses the communities.
-"""
+"""Analysis C: Louvain community detection."""
 from concurrent.futures import ProcessPoolExecutor
 from itertools import combinations
 
@@ -15,7 +11,7 @@ from config import DATA, RESULTS, SEED
 from network_io import largest_component, load_human
 from stats_tools import fdr, nmi
 
-RESOLUTIONS = [1, 5]     # 1 = standard modularity; 5 favours smaller groups
+RESOLUTIONS = [1, 5]
 N_RUNS = 10
 N_RANDOM = 1000
 
@@ -65,7 +61,6 @@ def main():
                   f"Agreement between seeds (NMI): mean {np.mean(agree):.3f}, "
                   f"min {min(agree):.3f}"]
 
-        # Enrichment: hypergeometric test, background = annotated proteins
         for source, sets in sources.items():
             background = {v for s in sets for v in s if v in pos}
             in_bg = np.array([v in background for v in ids])
@@ -98,7 +93,6 @@ def main():
                          f"{len(set(f['community']) & big)} of {len(big)} communities "
                          f"with >= 10 proteins have at least one (FDR < 0.05)")
 
-        # Are the members of a complex placed together more than by chance?
         members = [np.array([pos[v] for v in s if v in pos])
                    for s in sources["Complex"]]
         members = [m for m in {tuple(sorted(m)) for m in members} if len(m) >= 3]

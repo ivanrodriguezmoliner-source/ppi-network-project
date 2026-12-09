@@ -1,9 +1,4 @@
-"""Phase 2, step 2: look up every node ID in NCBI Gene.
-
-Writes data/gene_mapping.csv and data/gene_types.csv. Files that already exist
-are not downloaded again, so results do not change when NCBI updates its
-records. Delete them to query NCBI again.
-"""
+"""Look up every node ID in NCBI Gene."""
 import datetime
 import gzip
 import io
@@ -21,11 +16,10 @@ TYPES_URL = ("https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/"
              "Homo_sapiens.gene_info.gz")
 URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
 BATCH = 300
-PAUSE = 0.5       # seconds; NCBI allows at most 3 requests per second
+PAUSE = 0.5
 
 
 def fetch(ids):
-    """Return the NCBI Gene summaries of a list of IDs, with retries."""
     body = urllib.parse.urlencode(
         {"db": "gene", "retmode": "json", "id": ",".join(ids)}).encode()
     for attempt in range(5):
@@ -38,7 +32,6 @@ def fetch(ids):
 
 
 def describe(ids, in_raw):
-    """Query NCBI for the IDs and return one table row per ID."""
     today = datetime.date.today().isoformat()
     rows = []
     for i in range(0, len(ids), BATCH):
@@ -52,8 +45,8 @@ def describe(ids, in_raw):
                          "description": g["description"],
                          "species": g["organism"]["scientificname"],
                          "taxid": str(g["organism"]["taxid"]),
-                         "ncbi_status": g["status"],     # empty = current record
-                         "current_id": str(g["currentid"]), # set if replaced
+                         "ncbi_status": g["status"],
+                         "current_id": str(g["currentid"]),
                          "in_raw_network": in_raw, "retrieved": today})
         print(f"{len(rows)}/{len(ids)}", flush=True)
         time.sleep(PAUSE)
@@ -65,7 +58,6 @@ if GENE_MAP.exists():
 else:
     ids = sorted(load_raw(), key=int)
     rows = describe(ids, True)
-    # Some IDs were replaced by one that is not in the network: look it up too.
     new = {r["current_id"] for r in rows} - set(ids) - {"", "0"}
     rows += describe(sorted(new, key=int), False)
     pd.DataFrame(rows).to_csv(GENE_MAP, index=False)
@@ -73,7 +65,6 @@ else:
 if GENE_TYPES.exists():
     print(f"{GENE_TYPES.name} already exists: nothing to download.")
 else:
-    # Protein-coding, pseudogene, RNA... Withdrawn IDs are not in this file.
     with urllib.request.urlopen(TYPES_URL, timeout=180) as r:
         text = gzip.decompress(r.read()).decode()
     t = pd.read_csv(io.StringIO(text), sep="\t", dtype=str, keep_default_na=False)

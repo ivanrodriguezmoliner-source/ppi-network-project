@@ -1,9 +1,4 @@
-"""Phase 3: global properties of the human network (Task 2).
-
-Distances are estimated by BFS from sampled vertices. Each measure is compared
-with random networks that keep the degree of every vertex, to separate what
-the degrees alone explain from what is specific to the biological network.
-"""
+"""Task 2: global properties."""
 import json
 import random
 from concurrent.futures import ProcessPoolExecutor
@@ -15,15 +10,14 @@ import pandas as pd
 from config import RESULTS, SEED
 from network_io import largest_component, load_human
 
-N_SOURCES = 1000      # BFS sources in the real network
-N_SOURCES_NULL = 200  # BFS sources in each random network
-N_NULL = 5            # random networks
-N_LOUVAIN = 5         # Louvain runs, each with its own seed
-N_SWEEPS = 20         # double-sweep starting points
+N_SOURCES = 1000
+N_SOURCES_NULL = 200
+N_NULL = 5
+N_LOUVAIN = 5
+N_SWEEPS = 20
 
 
 def distance_sample(G, n_sources, seed):
-    """BFS from random vertices. Returns mean, 95% margin and histogram."""
     sources = random.Random(seed).sample(list(G), n_sources)
     hist, means, ecc = np.zeros(50, dtype=int), [], []
     for s in sources:
@@ -31,13 +25,12 @@ def distance_sample(G, n_sources, seed):
         hist[:len(h)] += h
         means.append((h * np.arange(len(h))).sum() / (len(G) - 1))
         ecc.append(len(h) - 1)
-    hist[0] = 0                       # distance from a vertex to itself
+    hist[0] = 0
     margin = 1.96 * np.std(means, ddof=1) / np.sqrt(n_sources)
     return np.mean(means), margin, np.trim_zeros(hist, "b"), ecc
 
 
 def double_sweep(G, seed):
-    """BFS to the farthest vertex, then BFS again from it."""
     best, smallest = 0, len(G)
     for s in random.Random(seed).sample(list(G), N_SWEEPS):
         d = nx.single_source_shortest_path_length(G, s)
@@ -57,7 +50,6 @@ def louvain_real(seed):
 
 
 def null_model(seed):
-    """Random network with the same degrees, made by swapping edge ends."""
     G = largest_component(load_human())
     m = G.number_of_edges()
     nx.double_edge_swap(G, nswap=5 * m, max_tries=100 * m, seed=seed)

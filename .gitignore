@@ -8,3 +8,6 @@ Theory done in class/
 # Temporary LaTeX files
 report/*.aux
 report/*.log
+
+# Files prepared for the course submission
+submission/

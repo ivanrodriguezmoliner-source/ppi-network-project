@@ -1,16 +1,11 @@
-"""Task 4: combine the four analyses.
-
-Also tests the explanation given in analysis B: that essential hubs which are
-not bottlenecks sit inside dense groups.
-"""
+"""Task 4: combined insights and Figure 9."""
 import networkx as nx
 import numpy as np
 import pandas as pd
-from scipy import stats
 
 from config import DATA, RESULTS, SEED
 from network_io import largest_component, load_human
-from plot_style import GREY, LIGHT, ORANGE, BLUE, plt, save
+from plot_style import BLUE, LIGHT, ORANGE, plt, save
 
 C = largest_component(load_human())
 hub = pd.read_csv(RESULTS / "06_hubs.csv", dtype={"entrez_id": str}).set_index("entrez_id")
@@ -24,7 +19,6 @@ large = cx.groupby("set_id")["entrez_id"].transform("nunique") >= 10
 t["large_complex"] = t.index.isin(cx[large]["entrez_id"])
 lines = []
 
-# 1. Do the three centralities choose the same proteins?
 n = int(np.ceil(len(t) / 100))
 top = {m: set(t.nsmallest(n, f"rank_{m}").index)
        for m in ("degree", "eigenvector", "betweenness")}
@@ -38,7 +32,6 @@ lines += ["All three lists, by number of interactions in >= 2 papers:",
           x[["symbol", "degree", "rank_degree", "rank_eigenvector", "rank_betweenness",
              "degree_2papers", "community", "core_essential"]].to_string(), ""]
 
-# 2. Test of the explanation in analysis B
 H = t[t["class"].isin(["hub-bottleneck", "hub, not bottleneck"])].copy()
 H["fifth"] = pd.qcut(H["degree"].rank(method="first"), 5, labels=False) + 1
 lines += ["Hubs of similar degree:", H.groupby(["fifth", "class"]).agg(
@@ -56,7 +49,6 @@ e = t["core_essential"]
 lines += [f"Essential genes in a complex of >= 10: {t.loc[e, 'large_complex'].mean():.1%}; "
           f"other proteins: {t.loc[~e, 'large_complex'].mean():.1%}", ""]
 
-# 3. Essential genes by community
 g = t.groupby("community").agg(proteins=("degree", "size"), essential=("core_essential", "sum"))
 g["share"] = g["essential"] / g["proteins"]
 g["share_of_all_essential"] = g["essential"] / e.sum()
@@ -66,15 +58,17 @@ print(text)
 (RESULTS / "12_insights.txt").write_text(text)
 t.drop(columns="withdrawn_id").to_csv(RESULTS / "12_all_proteins.csv")
 
-# Figure 9: the 40 proteins with most interactions reported in >= 2 papers
 s = t.nlargest(40, "degree_2papers")
 K = C.subgraph(list(s.index))
-pos = nx.spring_layout(nx.Graph(sorted(K.edges())), k=1.6, seed=SEED, iterations=300)
+L = nx.Graph()
+L.add_nodes_from(sorted(K, key=int))
+L.add_edges_from(sorted(tuple(sorted(e, key=int)) for e in K.edges()))
+pos = nx.spring_layout(L, k=1.6, seed=SEED, iterations=300)
 fig, ax = plt.subplots(figsize=(7.4, 6.2))
-nx.draw_networkx_edges(K, pos, ax=ax, edge_color=LIGHT, width=.6)
+nx.draw_networkx_edges(L, pos, ax=ax, edge_color=LIGHT, width=.6)
 for flag, color, name in ((False, BLUE, "Other hubs"), (True, ORANGE, "Core-essential genes")):
     v = s.index[s["core_essential"] == flag]
-    nx.draw_networkx_nodes(K, pos, nodelist=list(v), ax=ax, node_color=color,
+    nx.draw_networkx_nodes(L, pos, nodelist=list(v), ax=ax, node_color=color,
                            edgecolors="white", node_size=s.loc[v, "degree_2papers"] * 1.4)
     ax.plot([], [], "o", color=color, label=f"{name} ({len(v)})")
 for v in s.index:
@@ -84,4 +78,4 @@ for v in s.index:
 ax.axis("off")
 ax.legend(loc="upper center", bbox_to_anchor=(.5, 0), ncol=2, fontsize=8)
 save(fig, "fig9_hub_network")
-print(K.number_of_edges(), "edges among the 40 hubs", nx.density(K))
+print(L.number_of_edges(), "edges among the 40 hubs", nx.density(L))

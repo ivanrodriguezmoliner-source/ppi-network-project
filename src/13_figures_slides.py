@@ -1,4 +1,4 @@
-"""Versions of the figures with large text, for the presentation."""
+"""Figures for the presentation."""
 import json
 
 import networkx as nx
@@ -8,7 +8,7 @@ from scipy import stats
 
 from config import FIGURES, RESULTS
 from network_io import largest_component, load_human
-from plot_style import AQUA, BLUE, GREY, LIGHT, ORANGE, plt
+from plot_style import BLUE, GREY, ORANGE, plt
 
 BG = "#F7F8F5"
 plt.rcParams.update({"font.size": 18, "axes.titlesize": 20, "figure.facecolor": BG,
@@ -27,7 +27,6 @@ C = largest_component(G)
 hub = pd.read_csv(RESULTS / "06_hubs.csv", dtype={"entrez_id": str})
 bot = pd.read_csv(RESULTS / "08_bottlenecks.csv", dtype={"entrez_id": str})
 
-# Degree distribution
 deg = np.sort([d for _, d in G.degree()])
 k = np.unique(deg)
 fig, ax = plt.subplots(figsize=(8, 5.8))
@@ -39,7 +38,6 @@ ax.set(xlabel="Degree k", ylabel="Proteins with degree ≥ k", ylim=(3e-5, 1.6))
 ax.legend(loc="lower left", bbox_to_anchor=(0, 1), ncol=2, fontsize=16)
 save(fig, "degree")
 
-# Real against random
 real = {"average_distance": r["average_distance"],
         "average_clustering": r["average_clustering"],
         "modularity": r["louvain"][0]["modularity"]}
@@ -55,7 +53,6 @@ for ax, (key, v), title in zip(axes, real.items(),
 fig.tight_layout()
 save(fig, "random")
 
-# Essential genes by degree
 tenth = pd.qcut(hub["degree"].rank(method="first"), 10, labels=range(1, 11))
 f = 100 * hub.groupby(tenth, observed=True)["core_essential"].mean()
 fig, ax = plt.subplots(figsize=(8, 5.6))
@@ -67,7 +64,6 @@ ax.margins(y=.1)
 ax.grid(axis="x", visible=False)
 save(fig, "essential")
 
-# Betweenness
 fig, ax = plt.subplots(figsize=(8, 5.6))
 x = bot[bot["betweenness"] > 0]
 ax.loglog(x["degree"], x["betweenness"], ".", ms=4, color="#c4c5c0")
@@ -95,7 +91,6 @@ ax.grid(axis="x", visible=False)
 ax.legend(loc="upper left")
 save(fig, "bridges")
 
-# Communities. Short names summarise the top Reactome pathways of each one.
 com = pd.read_csv(RESULTS / "07_communities.csv", dtype={"entrez_id": str}
                   ).set_index("entrez_id")["community_r1"]
 enriched = pd.read_csv(RESULTS / "07_enrichment.csv")
@@ -103,7 +98,7 @@ short = {0: ("Cell signalling", "RAF/MAP"), 1: ("Respiration", "Respiratory"),
          2: ("Keratinization", "Keratinization"), 3: ("Chromatin", "HATs"),
          4: ("Protein degradation", "Ubiquitination"), 5: ("RNA and ribosome", "Splicing"),
          6: ("Centrosome", "basal body"), 7: ("Mitochondrial\nribosome", "Mitochondrial ribosome")}
-for c, (_, word) in short.items():    # stop if the communities ever change
+for c, (_, word) in short.items():
     e = enriched[(enriched["resolution"] == 1) & (enriched["community"] == c)
                  & (enriched["source"] == "Reactome")].iloc[0]["set_name"]
     assert word in e, (c, e)
@@ -128,7 +123,6 @@ ax.set(xlim=(-2.5, 2.5), ylim=(-1.8, 1.8))
 ax.axis("off")
 save(fig, "communities")
 
-# Link prediction
 auc = pd.read_csv(RESULTS / "09_auc.csv")
 fig, ax = plt.subplots(figsize=(8.4, 5.6))
 for shift, col, text, color in ((-.2, "auc_random", "vs random pairs", BLUE),
@@ -142,7 +136,6 @@ ax.grid(axis="x", visible=False)
 ax.legend(loc="upper center", ncol=2, fontsize=16)
 save(fig, "auc")
 
-# Complex III
 names = ["UQCRC1", "UQCRC2", "UQCRFS1", "UQCRB", "UQCRQ", "UQCRH", "UQCR10", "UQCR11",
          "CYC1", "CYTB"]
 node = {C.nodes[v]["symbol"]: v for v in C}

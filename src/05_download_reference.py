@@ -1,13 +1,4 @@
-"""Download the external databases used to interpret the results.
-
-Each source is reduced to a small table in data/reference/ that uses the same
-Entrez IDs as the network. Existing tables are not downloaded again.
-
-  pathways.csv    Reactome pathways
-  complexes.csv   protein complexes from the EBI Complex Portal
-  essential.csv   core-essential genes CEGv2 (Hart et al. 2017, G3)
-  biogrid.csv     current physical human interactions from BioGRID
-"""
+"""Download the reference databases."""
 import csv
 import datetime
 import io
@@ -21,7 +12,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from config import DATA, HUMAN_TAXID
+from config import DATA
 from network_io import load_genes, load_human
 
 REF = DATA / "reference"
@@ -35,13 +26,11 @@ URLS = {
 
 
 def request(name):
-    """Some servers reject Python's default client name, so give one."""
     return urllib.request.Request(
         URLS[name], headers={"User-Agent": "ppi-course-project/1.0"})
 
 
 def connect(name):
-    """Open the URL, retrying because public servers fail now and then."""
     for attempt in range(6):
         try:
             return urllib.request.urlopen(request(name), timeout=180)
@@ -62,7 +51,6 @@ network = set(load_human())
 
 
 def to_network(ids):
-    """Current Entrez IDs that are present in our network."""
     return sorted({replaced.get(i, i) for i in ids} & network, key=int)
 
 
@@ -96,7 +84,6 @@ def essential():
 
 
 def biogrid():
-    """One row per pair: number of papers and year of the first one."""
     year_of = re.compile(r"\((\d{4})\)")
     pairs = {}
     with tempfile.TemporaryDirectory() as tmp:

@@ -1,7 +1,4 @@
-"""Task 3, analysis A: degree and eigenvector centrality.
-
-Question: which proteins are the hubs of the human interactome?
-"""
+"""Analysis A: degree and eigenvector centrality."""
 import networkx as nx
 import numpy as np
 import pandas as pd
@@ -27,7 +24,6 @@ t["core_essential"] = t.index.isin(essential)
 t["rank_degree"] = t["degree"].rank(ascending=False, method="min").astype(int)
 t["rank_eigenvector"] = t["eigenvector"].rank(ascending=False, method="min").astype(int)
 
-# How many of our interactions does BioGRID report in two or more papers?
 bg = pd.read_csv(DATA / "reference/biogrid.csv", dtype={"a": str, "b": str})
 twice = nx.Graph()
 twice.add_nodes_from(ids)
@@ -40,7 +36,7 @@ t["rank_degree_2papers"] = t["degree_2papers"].rank(
 t = t.sort_values(["degree", "eigenvector"], ascending=False)
 t.to_csv(RESULTS / "06_hubs.csv")
 
-n_hub = int(np.ceil(len(t) / 100))          # hubs: top 1% by degree
+n_hub = int(np.ceil(len(t) / 100))
 hubs = t.iloc[:n_hub]
 a, K = hubs["core_essential"].sum(), t["core_essential"].sum()
 neighbour_degree = pd.Series(nx.average_neighbor_degree(C))

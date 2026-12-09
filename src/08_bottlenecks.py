@@ -1,10 +1,4 @@
-"""Task 3, analysis B: betweenness centrality.
-
-Question: which proteins are bottlenecks between pathways?
-Exact betweenness needs one BFS per vertex, so we estimate it from sampled
-sources, in independent batches. Comparing the batches tells us whether the
-sample is large enough.
-"""
+"""Analysis B: betweenness centrality."""
 from concurrent.futures import ProcessPoolExecutor
 from itertools import combinations
 
@@ -37,14 +31,12 @@ def main():
                       "degree": [C.degree(v) for v in ids],
                       "betweenness": B.mean(0),
                       "batch_sd": B.std(0, ddof=1)}).set_index("entrez_id")
-    # Estimates more than 3 standard errors above zero
     t["reliable"] = t["betweenness"] > 3 * t["batch_sd"] / np.sqrt(N_BATCHES)
     t["leaf_neighbours"] = [sum(C.degree(u) == 1 for u in C[v]) for v in ids]
     com = pd.read_csv(RESULTS / "07_communities.csv", dtype={"entrez_id": str}
                       ).set_index("entrez_id")["community_r1"]
     t["community"] = com
 
-    # Participation coefficient: 0 = all neighbours in one community
     t["participation"] = [1 - sum(
         (x / C.degree(v)) ** 2 for x in np.bincount([com[u] for u in C[v]]))
         for v in ids]
@@ -52,14 +44,12 @@ def main():
                                 dtype=str)["entrez_id"])
     t["core_essential"] = t.index.isin(essential)
 
-    # Classes of Yu et al. (2007): top 20% by degree / by betweenness
     top = int(round(0.2 * len(t)))
     hub = t["degree"].rank(ascending=False, method="first") <= top
     bot = t["betweenness"].rank(ascending=False, method="first") <= top
     t["class"] = np.select([hub & bot, ~hub & bot, hub & ~bot],
                            ["hub-bottleneck", "non-hub bottleneck",
                             "hub, not bottleneck"], "neither")
-    # Betweenness compared with proteins of similar degree
     x, y = np.log10(t["degree"]), np.log10(t["betweenness"].clip(lower=1e-9))
     multi = t["degree"] >= 10
     fit = stats.linregress(x[multi], y[multi])
@@ -81,7 +71,6 @@ def main():
                                 [g[b].sum(), (~g[b]).sum()]])
         return f"{a} vs {b}: odds ratio {r[0]:.2f}, p = {r[1]:.2e}"
 
-    # The same comparison at similar degree (top 20% only, in 5 strata)
     H = t[t["class"].isin(["hub-bottleneck", "hub, not bottleneck"])].copy()
     H["stratum"] = pd.qcut(H["degree"].rank(method="first"), 5, labels=False)
     strata = H.groupby(["stratum", "class"])["core_essential"].agg(["mean", "size"])
