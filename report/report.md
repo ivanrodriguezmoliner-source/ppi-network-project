@@ -236,12 +236,14 @@ The best raw predictions are not useful either. Adamic-Adar proposes pairs of hu
 
 # Contribution of each group member
 
+All four members studied the original article, worked out together how to represent the network (Task 1), combined the results of the four analyses (Task 4) and made the figures (Task 5).
+
 | Member | Individual analysis | Joint work |
-|------|------|--------|
-| Òscar Miguel | A. Degree and eigenvector centrality | Biological background, dataset, data cleaning and ID mapping |
-| Ivan Rodriguez Moliner | B. Betweenness centrality | Graph representation and global network analysis |
-| Yeray de Manuel Álvarez | C. Louvain community detection | Biological insights, limitations and conclusions |
-| Pepe Merino | D. Link prediction | Code, reproducibility, figures and assembly of the report |
+|--------|--------|------------------------|
+| Òscar Miguel | A. Degree and eigenvector centrality | Degree distribution and density (Task 2); limitations and conclusions; checked that the results are reproducible; wrote the introduction and the description of the dataset |
+| Ivan Rodriguez Moliner | B. Betweenness centrality | Chose the dataset; distances and diameter (Task 2); discussion of biological insights; organised and documented the code; set up the GitHub repository; wrote the graph representation and global network analysis |
+| Yeray de Manuel Álvarez | C. Louvain community detection | Clustering and community structure (Task 2); limitations and conclusions; organised and documented the code; wrote the biological insights and conclusions |
+| Pepe Merino | D. Link prediction | Connected components and comparison with random networks (Task 2); discussion of biological insights; organised and documented the code; checked that the results are reproducible; assembled and revised the final report |
 
 # Data and code
 
