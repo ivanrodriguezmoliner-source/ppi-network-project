@@ -45,6 +45,17 @@ step, at about 9 minutes. Results go to `results/` and figures to `figures/`.
 
 ## Data
 
+The input network is not included with the code. Download
+`PP-Pathways_ppi.csv.gz` from
+https://snap.stanford.edu/biodata/datasets/10000/10000-PP-Pathways.html,
+decompress it and place `PP-Pathways_ppi.csv` in this folder. The scripts
+download everything else from NCBI, Reactome, EBI Complex Portal, UniProt and
+BioGRID, and create `data/`, `results/` and `figures/`.
+
+The online databases change over time, so a new download can give slightly
+different numbers from the report. Our results used the versions of
+8 December 2026, including BioGRID 5.0.264.
+
 | File | Content |
 |---|---|
 | `PP-Pathways_ppi.csv` | Original SNAP network, never modified |
@@ -56,10 +67,10 @@ step, at about 9 minutes. Results go to `results/` and figures to `figures/`.
 | `data/reference/essential.csv` | Core-essential genes CEG2 (Hart et al. 2017) |
 | `data/reference/biogrid.csv` | Physical human interactions in BioGRID 5.0.264: number of papers and year of the first one |
 
-The scripts only download what is missing from `data/`. Keep the folder to
-reproduce our results exactly: the online databases change over time. To
-query them again, delete the files. `download_dates.txt` and
-`biogrid_release.txt` record when and from where each one was taken.
+The scripts only download what is missing from `data/`, so once it is filled
+the results do not change. To query the databases again, delete the files.
+`data/reference/download_dates.txt` and `biogrid_release.txt` record when and
+from where each one was taken.
 
 ## Implementation notes
 
