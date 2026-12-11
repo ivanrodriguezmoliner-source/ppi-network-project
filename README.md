@@ -45,16 +45,15 @@ step, at about 9 minutes. Results go to `results/` and figures to `figures/`.
 
 ## Data
 
-The input network is not included with the code. Download
-`PP-Pathways_ppi.csv.gz` from
-https://snap.stanford.edu/biodata/datasets/10000/10000-PP-Pathways.html,
-decompress it and place `PP-Pathways_ppi.csv` in this folder. The scripts
-download everything else from NCBI, Reactome, EBI Complex Portal, UniProt and
-BioGRID, and create `data/`, `results/` and `figures/`.
+All the data needed to run the code is included: the SNAP network and, in
+`data/`, the tables we downloaded on 8 December 2026 from NCBI, Reactome, EBI
+Complex Portal, UniProt and BioGRID 5.0.264. With them the code gives exactly
+the results of the report, with no downloads. It creates `results/` and
+`figures/`.
 
-The online databases change over time, so a new download can give slightly
-different numbers from the report. Our results used the versions of
-8 December 2026, including BioGRID 5.0.264.
+The SNAP network comes from
+https://snap.stanford.edu/biodata/datasets/10000/10000-PP-Pathways.html
+(`PP-Pathways_ppi.csv.gz`, decompressed).
 
 | File | Content |
 |---|---|
